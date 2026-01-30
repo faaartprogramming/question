@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title></title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: #ffe6ea;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+}
+
+.container {
+  width: 90%;
+  max-width: 360px;
+  text-align: center;
+  position: relative;
+}
+
+.container img {
+  width: 100%;
+  max-width: 140px;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: 1.3rem;
+  color: #222;
+  margin-bottom: 35px;
+}
+
+/* tombol */
+button {
+  position: absolute;
+  padding: 10px 26px;
+  border: none;
+  border-radius: 999px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* YES */
+#yesBtn {
+  background: #ff6b8a;
+  color: white;
+  left: 70px;
+  top: 200px;
+  box-shadow: 0 6px 15px rgba(255, 107, 138, 0.5);
+}
+
+#yesBtn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 12px 25px rgba(255, 107, 138, 0.7);
+}
+
+#yesBtn:active {
+  transform: scale(0.95);
+}
+
+/* NO */
+#noBtn {
+  background: #ff6b8a;
+  color: white;
+  left: 170px;
+  top: 200px;
+  box-shadow: 0 6px 15px rgba(255, 107, 138, 0.5);
+}
+
+/* RESULT */
+#result {
+  display: none;
+  margin-top: 20px;
+}
+
+#result img {
+  width: 160px;
+  border-radius: 14px;
+}
+
+#result h2 {
+  margin-top: 18px;
+  color: #ff4d6d;
+}
+
+/* fade animation */
+.fade-out {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.4s ease;
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ❤️ hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  animation: float 4s linear forwards;
+  color: #ff4d6d;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-120vh) scale(2);
+    opacity: 0;
+  }
+}
+
+#result h2 {
+  color: inherit;
+}
+
+/* ❤️ HEART LOADER */
+#heartLoader {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 230, 234, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  z-index: 999;
+  display: none;
+}
+
+.heart-load {
+  font-size: 32px;
+  animation: heartbeat 1.2s infinite ease-in-out;
+}
+
+.heart-load:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.heart-load:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  30% {
+    transform: scale(1.5);
+    opacity: 1;
+  }
+  60% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="questionContainer">
+  <img
+    id="firstGif"
+    src="https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUyNTR4MnBsc2tueGNkNGs2ODhtcWhjMHIxeTRtbHl6a29rZTBldG9iOCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Ie4CIIvQS0bk3zwZlM/giphy.gif"
+  >
+
+  <h2 id="questionText">Do you love me?</h2>
+
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+
+  <!-- RESULT -->
+  <div id="result">
+    <img src="https://media1.giphy.com/media/v1.Y2lkPTZjMDliOTUyZDlhYm0zd3Q5YTVzajQ2OWZnd2Zlemt2Y2Zrbnh6MG93cWRjZmZhOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/IzXiddo2twMmdmU8Lv/giphy.gif">
+    <h2>I knew it 😍💖</h2>
+  </div>
+</div>
+
+<!-- LOADING HEART -->
+<div id="heartLoader">
+  <div class="heart-load">❤️</div>
+  <div class="heart-load">❤️</div>
+  <div class="heart-load">❤️</div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const container = document.getElementById("questionContainer");
+const result = document.getElementById("result");
+
+function moveNo() {
+  const maxX = container.clientWidth - noBtn.clientWidth;
+  const maxY = container.clientHeight - noBtn.clientHeight;
+
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("mousemove", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+const firstGif = document.getElementById("firstGif");
+const questionText = document.getElementById("questionText");
+
+const loader = document.getElementById("heartLoader");
+
+yesBtn.addEventListener("click", () => {
+  // fade keluar konten awal
+  firstGif.classList.add("fade-out");
+  questionText.classList.add("fade-out");
+  yesBtn.classList.add("fade-out");
+  noBtn.classList.add("fade-out");
+
+  setTimeout(() => {
+    firstGif.style.display = "none";
+    questionText.style.display = "none";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+
+    // tampilkan loading hati
+    loader.style.display = "flex";
+  }, 400);
+
+  // loading → result
+  setTimeout(() => {
+    loader.style.display = "none";
+    result.style.display = "block";
+    result.classList.add("fade-in");
+  }, 2600);
+});
+
+function spawnHearts() {
+  const interval = setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (14 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+  }, 120);
+
+  setTimeout(() => clearInterval(interval), 2500);
+}
+</script>
+
+</body>
+</html>
